@@ -1,4 +1,4 @@
-﻿/**
+/**
  * dsh-free-models-hub · Client half (browser side).
  *
  * NOTE FOR HUMANS AND AGENTS ALIKE:
@@ -21,11 +21,11 @@
 
 export const name = 'free-models-hub-client'
 
-// settingsScope is the documented client service for reading/writing the
-// Host settings namespaces (see the settings-card cookbook). Declaring it
-// here is what makes one-click provider writes possible; the web GUI stack
-// always provides it.
-export const inject = ['slots', 'settingsScope']
+// Do not declare settingsScope in inject: newer DSH no longer provides that
+// client service, and an unresolved inject keeps the entry pending forever.
+// The guarded probes below still use it when present and fall back to
+// defaults / the copy-paste YAML dialog when it is absent.
+export const inject = ['slots']
 
 const STR = Object.freeze({
   panelTitle: '免费模型榜',
