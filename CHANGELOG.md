@@ -4,6 +4,11 @@
 
 ### Fixed (v0.3.2 in progress)
 
+- **Client activation on newer DSH**: removed `settingsScope` from the client `inject`
+  list. Current DSH no longer provides that service, and declaring it left the entry
+  pending forever (web boot failed with "1 entry did not activate"). The guarded probe
+  still uses `settingsScope` when available; otherwise config falls back to defaults and
+  one-click writes fall back to the copy-paste YAML dialog.
 - **Provider writes no longer wipe existing providers (critical)**: `readProviders` now
   awaits DSH `settingsScope.load()` before reading `snapshot().value.providers`. Previously
   reads happened before the async load finished, returning `{}`, and every one-click / batch
